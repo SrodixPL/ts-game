@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ucieczka z serwerowni</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="scripts/main.ts"></script>
+</head>
+<body class="no-power">
+  <div class="game">
+
+    <header class="topbar">
+      <span class="game-title">Ucieczka z serwerowni</span>
+      <button id="menu-open" class="icon-btn" aria-label="Menu" aria-haspopup="dialog">☰</button>
+    </header>
+
+    <main class="layout">
+      <section class="panel map-panel">
+        <p class="label">Mapa</p>
+        <div id="map" class="map">
+          <div class="cell" data-row="0" data-col="0"></div>
+          <div class="cell" data-row="0" data-col="1"></div>
+          <div class="cell" data-row="0" data-col="2"></div>
+          <div class="cell" data-row="1" data-col="0"></div>
+          <div class="cell" data-row="1" data-col="1"></div>
+          <div class="cell" data-row="1" data-col="2"></div>
+          <div class="cell" data-row="2" data-col="0"></div>
+          <div class="cell" data-row="2" data-col="1"></div>
+          <div class="cell" data-row="2" data-col="2"></div>
+        </div>
+
+        <div class="dpad">
+          <span class="arrow arrow-up" aria-hidden="true">↑</span>
+          <button class="key key-w" data-dir="up" aria-label="Góra (W)">W</button>
+          <span class="arrow arrow-left" aria-hidden="true">←</span>
+          <button class="key key-a" data-dir="left" aria-label="Lewo (A)">A</button>
+          <button class="key key-d" data-dir="right" aria-label="Prawo (D)">D</button>
+          <span class="arrow arrow-right" aria-hidden="true">→</span>
+          <button class="key key-s" data-dir="down" aria-label="Dół (S)">S</button>
+          <span class="arrow arrow-down" aria-hidden="true">↓</span>
+        </div>
+      </section>
+
+      <section class="panel room-panel">
+        <p class="label">Obecny pokój</p>
+        <h1 id="room-name" class="room-name"></h1>
+        <p id="room-desc" class="room-desc"></p>
+        <div id="room-badges" class="badges"></div>
+
+        <p class="label">Akcje</p>
+        <div id="actions" class="actions"></div>
+
+        <p class="label exits-label">Wyjścia</p>
+        <ul id="exits" class="exits"></ul>
+      </section>
+
+      <aside class="panel side-panel">
+        <p class="label">Energia</p>
+        <div class="energy-value"><span id="energy"></span><small id="energy-max"></small></div>
+        <div id="energy-bar" class="energy-bar"><div class="energy-fill"></div></div>
+
+        <p class="label">Ekwipunek</p>
+        <ul id="inventory" class="inventory">
+          <li class="item" data-item="key">🔑 Klucz</li>
+          <li class="item" data-item="bucket">🪣 Wiadro</li>
+          <li class="item" data-item="fuse">⚡ Bezpiecznik</li>
+          <li class="item" data-item="keycard">💳 Karta</li>
+          <li class="item" data-item="tankKey"><span class="item-label">❔ ???</span></li>
+        </ul>
+      </aside>
+    </main>
+
+    <section id="log" class="panel log" aria-live="polite" aria-label="Dziennik zdarzeń"></section>
+  </div>
+
+  <dialog id="menu" class="menu">
+    <div class="menu-head">
+      <span>Menu</span>
+      <button id="menu-close" class="icon-btn" aria-label="Zamknij">✕</button>
+    </div>
+    <button id="menu-resume" class="menu-item">▶ Wróć do gry</button>
+    <button id="menu-save" class="menu-item">⤓ Zapisz grę <small>.json</small></button>
+    <button id="menu-load" class="menu-item">⤒ Wczytaj grę</button>
+    <input id="load-file" type="file" accept=".json,application/json" hidden>
+    <hr>
+    <button id="menu-restart" class="menu-item danger">↻ Zacznij od nowa</button>
+  </dialog>
+</body>
+</html>
